@@ -9,6 +9,10 @@ Required:
 Optional:
     - force_stop
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -18,6 +22,11 @@ EOT
     start               = bool
     force_stop          = optional(bool)
     region              = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

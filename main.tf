@@ -7,5 +7,14 @@ resource "aws_m2_deployment" "m2_deployments" {
   start               = each.value.start
   force_stop          = each.value.force_stop
   region              = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
